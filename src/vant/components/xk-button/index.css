@@ -1,0 +1,14 @@
+.xk-vant-button {
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.xk-vant-button.is-pending {
+  cursor: wait;
+}
+
+.xk-vant-button:not(.is-disabled):active {
+  transform: translateY(1px);
+}

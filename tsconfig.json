@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "declaration": false,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "lib": ["ES2018", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@ziii/xk-utils": ["src/index.ts"],
+      "@ziii/xk-utils/vant": ["src/vant/index.ts"],
+      "@ziii/xk-utils/element": ["src/element/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "play/**/*.ts", "play/**/*.d.ts", "types/**/*.d.ts"],
+  "exclude": ["dist", "node_modules"]
+}

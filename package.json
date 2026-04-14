@@ -1,0 +1,139 @@
+{
+  "name": "@ziii/xk-utils",
+  "version": "1.0.0",
+  "description": "Vue 2 utility library with shared helpers and wrapped Vant 2 / Element UI components.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.mjs",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./vant": {
+      "types": "./dist/vant/index.d.ts",
+      "import": "./dist/vant/index.mjs",
+      "require": "./dist/vant/index.js"
+    },
+    "./element": {
+      "types": "./dist/element/index.d.ts",
+      "import": "./dist/element/index.mjs",
+      "require": "./dist/element/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "vant": [
+        "dist/vant/index.d.ts"
+      ],
+      "element": [
+        "dist/element/index.d.ts"
+      ]
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "clean": "rimraf dist && find . -name .DS_Store -delete",
+    "build:js": "rollup -c build/rollup.config.js",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "npm run clean && npm run build:js && npm run build:types",
+    "dev:vant": "vite --config play/vite.config.js --mode vant --open /vant.html",
+    "dev:element": "vite --config play/vite.config.js --mode element --open /element.html",
+    "preview:vant": "vite preview --config play/vite.config.js --open /vant.html",
+    "preview:element": "vite preview --config play/vite.config.js --open /element.html",
+    "lint": "eslint . --ext .js,.ts,.vue",
+    "lint:fix": "eslint . --ext .js,.ts,.vue --fix",
+    "format": "prettier --write .",
+    "prepare": "node -e \"const fs=require('fs'); const cp=require('child_process'); if (fs.existsSync('.git')) { cp.execSync('npx husky install', { stdio: 'inherit' }); }\"",
+    "release:check": "npm run build && npm pack --dry-run"
+  },
+  "lint-staged": {
+    "*.{js,ts,vue,json,md,css}": [
+      "prettier --write"
+    ],
+    "*.{js,ts,vue}": [
+      "eslint --fix"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [
+    "vue2",
+    "vant",
+    "element-ui",
+    "utils",
+    "components"
+  ],
+  "author": "",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=14.18.0",
+    "npm": ">=6.14.0"
+  },
+  "peerDependencies": {
+    "element-ui": "^2.15.14",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "vant": "^2.13.0",
+    "vue": "^2.6.14 || ^2.7.0"
+  },
+  "peerDependenciesMeta": {
+    "element-ui": {
+      "optional": true
+    },
+    "vant": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.8.1",
+    "@commitlint/config-conventional": "^17.8.1",
+    "@rollup/plugin-commonjs": "^25.0.8",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/lodash": "^4.17.6",
+    "@types/node": "^18.19.36",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "@vitejs/plugin-vue2": "^2.3.3",
+    "element-ui": "^2.15.14",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-vue": "^9.27.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^12.5.0",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "postcss": "^8.4.38",
+    "prettier": "^3.3.2",
+    "rimraf": "^3.0.2",
+    "rollup": "^2.79.1",
+    "rollup-plugin-postcss": "^4.0.2",
+    "typescript": "^5.4.5",
+    "vant": "^2.13.9",
+    "vite": "^4.5.5",
+    "vue": "^2.7.16",
+    "vue-template-compiler": "^2.7.16"
+  }
+}
